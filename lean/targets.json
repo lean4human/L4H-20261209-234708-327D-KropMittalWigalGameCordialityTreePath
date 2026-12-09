@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234708-327D-KropMittalWigalGameCordialityTreePath",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "On a finite simple graph $G$, Admirable and Impish take turns choosing one previously unlabelled vertex, with Admirable moving first. Admirable labels each chosen vertex $0$ and Impish labels each chosen vertex $1$. Each edge receives the sum of its endpoint labels modulo $2$.\n\nOnce all vertices have been labelled, let $e_i$ count the edges labelled $i$. Admirable minimizes the terminal discrepancy $|e_1-e_0|$ and Impish maximizes it. The value under optimal play by both players is the game cordiality number $c_g(G)$.\n\nLet $P_n$ be the path on $n$ vertices. For every tree $T$ on $n$ vertices, is\n$$\nc_g(T)\\le c_g(P_n)?\n$$",
+          "title": "Krop–Mittal–Wigal Tree–Path Conjecture for the Game Cordiality Number",
+          "value": "The conjecture asks whether the path attains the largest game cordiality number among trees of the same order. Theorem 3.1 of the source gives the general upper bound $c_g(T)\\le n/2$."
+        },
+        "zh": {
+          "statement": "在有限简单图 $G$ 上，Admirable 和 Impish 轮流选择一个尚未标号的顶点，Admirable 先手。Admirable 将自己选到的顶点标为 $0$，Impish 将自己选到的顶点标为 $1$。每条边的标号为两端点标号之和模 $2$ 的余数。\n\n所有顶点标号完毕后，令 $e_i$ 为标号为 $i$ 的边数。Admirable 力求使终局差值 $|e_1-e_0|$ 最小，Impish 力求使它最大。双方均采用最优策略时的博弈值称为友好标号博弈数，记为 $c_g(G)$。\n\n令 $P_n$ 为有 $n$ 个顶点的路径。对任意有 $n$ 个顶点的树 $T$，是否都有\n$$\nc_g(T)\\le c_g(P_n)?\n$$",
+          "title": "Krop–Mittal–Wigal 友好标号博弈数的树–路径猜想",
+          "value": "猜想考察同阶树的友好标号博弈数是否总能在路径上取到最大值。原文定理 3.1 给出一般上界 $c_g(T)\\le n/2$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elliot Krop",
+          "Aryan Mittal",
+          "Michael C. Wigal"
+        ],
+        "locator": "arXiv:2403.18060v1, Section 3, p. 9, Conjecture 3.2. The game and its value are defined in Section 1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Elliot Krop, Aryan Mittal, and Michael C. Wigal posed Conjecture 3.2. The cited TrureTuring theorem refutes it using a tree on ten vertices with game cordiality number at least 3 and an upper bound of 1 for the game cordiality number of the ten-vertex path.",
+        "revision": "ab6be11b53b5265a54f3d98907ff33d65e8631fb",
+        "sha256": "3f91309cd3dbf8912f5014a46ed5c7bcc32c1aac217f34e36db4aab2763f58f9"
+      },
+      "state": "preparing",
+      "target_digest": "b0069db0ed015c12c75576d86d9334092645af35cc24d0b178a290772b8f5997"
+    }
+  }
 }
