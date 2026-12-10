@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty free set ends play before either turn rule is used. A singleton free set permits exactly one move by the current player.",
+      "clause": "alternating-vertex-labels",
+      "conclusion": "Equality of the two sizes gives Admirable the first turn and each later minimizing turn. The intervening turns belong to Impish, the maximizer.",
+      "definitions": "The set A records vertices with label 0 and B records those with label 1. Inserting a free vertex into the moving player’s set assigns its label.",
+      "dependencies": "The free set is the complement of A union B on Fin n. A move removes its vertex from that set, so the recursion decreases its cardinality.",
+      "hypotheses": "Starting from empty sets preserves disjointness and keeps A.card equal to B.card or one greater. These predicates describe reachable positions.",
+      "nonvacuity": "A one-vertex board has one legal Admirable move. A two-vertex board then exhibits an Impish reply to Admirable’s first move.",
+      "quantifiers": "At each reachable nonterminal position, the moving player may choose any one of the still unlabelled vertices.",
+      "scope_and_credit": "Section 1 of Krop, Mittal and Wigal defines the alternating game and identifies the Impish-starts and pass variants separately. The target encodes the Admirable-starts game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless board gives both counts zero. When the label-0 count exceeds the label-1 count, integer subtraction preserves the magnitude before taking the absolute value.",
+      "clause": "terminal-discrepancy",
+      "conclusion": "The terminal outcome is the nonnegative absolute difference between the counts of edges with label 1 and label 0.",
+      "definitions": "An edge sums to 1 modulo 2 exactly when its endpoints lie on opposite sides of A. The remaining edges sum to 0. The signed difference is taken in Int before natAbs.",
+      "dependencies": "The definitions use SimpleGraph.edgeFinset and decidable adjacency. The filtered edge set is a subset, so subtracting its cardinality gives the complementary edge count.",
+      "hypotheses": "The terminal rule requires all vertices to be assigned. At a reachable terminal board, B is the complement of A, so edge labels are determined on the entire graph.",
+      "nonvacuity": "A single edge with endpoints selected by different players contributes one label-1 edge, yielding a terminal discrepancy of one.",
+      "quantifiers": "The edge count ranges over the graph’s finite unordered edges, counting each edge once. The index i ranges over the two possible edge labels.",
+      "scope_and_credit": "The modulo-two rule and absolute discrepancy are from the paper’s Section 1, page 2. Section 4 defines a separate signed balance-game payoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A terminal board uses discrepancy directly. Every nonterminal board has a free vertex, so the finite set of successor values has a minimum or a maximum as required.",
+      "clause": "optimal-game-value",
+      "conclusion": "Admirable minimizes the outcome and Impish maximizes it. Their optimal choices give a single natural-number value from the initial board.",
+      "definitions": "The game value cg is the finite backward-induction value at the initial empty labelling. The recursion uses the terminal discrepancy and extremizes over legal moves.",
+      "dependencies": "The entry point calls gameValue with two empty Finsets. gameValue depends on the free set and terminal discrepancy, with recursion decreasing the number of free vertices.",
+      "hypotheses": "The graph is finite, and the proof obligation imposes the tree hypothesis at the comparison. The game itself is defined for simple graphs with decidable adjacency.",
+      "nonvacuity": "On the one-vertex path, play assigns its sole vertex and ends with discrepancy zero. The recursive value is defined on graphs with edges as well.",
+      "quantifiers": "Optimality ranges over both players’ available replies at each reachable nonterminal board, beginning with both label sets empty.",
+      "scope_and_credit": "Section 1, page 2, defines the authors’ c_g for optimal play. The target uses that value for each of the two graphs in Conjecture 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The game on the empty board is defined by its terminal case. The comparison has a tree premise at every order. The one-vertex tree is included.",
+      "clause": "finite-tree-and-same-order-path",
+      "conclusion": "For each qualifying T, both game values in the comparison use the same order n. Relabelling vertices transports legal choices and edge labels.",
+      "definitions": "SimpleGraph on Fin n supplies the finite simple graph domain. T.IsTree selects the trees and SimpleGraph.pathGraph n supplies the path on the same vertices.",
+      "dependencies": "The target uses Mathlib’s Fin n, SimpleGraph, IsTree and pathGraph and applies the same local cg to both graphs.",
+      "hypotheses": "T.IsTree is the mathematical assumption. The adjacency instances permit finite evaluation and impose no additional graph-theoretic property.",
+      "nonvacuity": "A one-vertex tree satisfies the premise and its path comparison is between two edgeless graphs. Ordinary paths supply trees at larger positive orders.",
+      "quantifiers": "The target ranges over every natural order n and every simple graph T on Fin n, with adjacency decidability quantified for both T and the path.",
+      "scope_and_credit": "The order and tree restriction come from Conjecture 3.2 in Section 3. Labelling vertices by Fin n represents each finite tree up to relabelling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted. When T is the same path and the same adjacency instance is used, the comparison is reflexive.",
+      "clause": "universal-comparison",
+      "conclusion": "The registered proposition asks whether the value for T is less than or equal to the value for P_n. Lean puts T on the left and pathGraph n on the right.",
+      "definitions": "Both sides use the optimal absolute-discrepancy value of the Admirable-starts cordiality game. The subscript n on P fixes its order.",
+      "dependencies": "The comparison uses the frozen local cg definition on both graphs and natural-number order. The TrureTuring theorem is a separate proof submission dependency.",
+      "hypotheses": "The tree hypothesis applies to T for the original comparison. The right-hand graph is the path constructed at the same n.",
+      "nonvacuity": "The tree premise is inhabited by paths. At order ten the pinned upstream result applies a tree witness and derives a contradiction using the two separate game-value bounds.",
+      "quantifiers": "For every order and every tree of that order, the consequent is one comparison against the path of that order, for each pair of adjacency decision procedures.",
+      "scope_and_credit": "Krop, Mittal and Wigal posed the positive comparison in Conjecture 3.2. The pinned TrureTuring result refutes that proposition using a ten-vertex tree and path.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3820bbf9efa61daf1578505122bb80bd8c90f2f3070cc464c22b4db252bc6749",
+  "repository": "lean4human/L4H-20261209-234708-327D-KropMittalWigalGameCordialityTreePath",
+  "reviewer_operation": "site-review-EESAeYEXt9ExAAP38Yphy4fFS9aVAdO4nMmvENJv6LM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover all obligations in the frozen manuscript. They account for alternating legal moves and first player, both edge labels and the terminal objective, optimal game value, finite tree and same-order path, and the universal inequality. They correspond to Section 1 on page 2 and Conjecture 3.2 on page 9 of arXiv:2403.18060v1. Each manuscript excerpt and Lean fragment is an exact substring of the corresponding frozen file.",
+  "source_digest": "3f91309cd3dbf8912f5014a46ed5c7bcc32c1aac217f34e36db4aab2763f58f9",
+  "target_id": "proposition"
+}
