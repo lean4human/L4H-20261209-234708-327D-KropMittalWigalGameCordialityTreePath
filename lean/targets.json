@@ -24,6 +24,30 @@
           "value": "猜想考察同阶树的友好标号博弈数是否总能在路径上取到最大值。原文定理 3.1 给出一般上界 $c_g(T)\\le n/2$。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence returns the terminal score when the free set is empty. The comparison includes the one-vertex tree and requires T.IsTree for any order.",
+        "correspondence": {
+          "conclusion": "The inequality compares c_g of the tree on the left with c_g of the path on the right, in the less-than-or-equal direction.",
+          "correspondence": "Reachable states encode the two labelled classes. The cut counts and the backward recursion match the paper’s end score and optimal play, and both sides start from an empty labelling.",
+          "definitions": "Section 1, page 2, supplies the two roles, the 0 and 1 vertex labels, edge sums modulo two, absolute terminal discrepancy and optimal play.",
+          "hypotheses": "The tree is finite and simple, and the path has the same number of vertices. Lean represents the vertices by Fin n and makes adjacency decidability explicit for both graphs.",
+          "reviewer": "site-review-EESAeYEXt9ExAAP38Yphy4fFS9aVAdO4nMmvENJv6LM",
+          "scope": "The target covers the Admirable-starts cordiality game of Conjecture 3.2. Other path-value, signed balance-game and complexity questions have separate source locations.",
+          "source_statement": "Section 3, page 9, Conjecture 3.2 of arXiv:2403.18060v1 quantifies over trees of order n and compares each with the path of order n."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines its own game. The pinned TrureTuring module is used separately by Solution.lean for the disproof.",
+        "domains": "The source ranges over finite simple trees, and Fin n represents their vertex sets up to bijective relabelling. The two DecidableRel binders supply computational evidence for adjacency.",
+        "evidence": {
+          "audit_sha256": "302d2484021e51b13695e9ee343ef5b25c12f44b132e073f824478ee01797cb1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3820bbf9efa61daf1578505122bb80bd8c90f2f3070cc464c22b4db252bc6749"
+        },
+        "nonvacuity": "The one-vertex tree satisfies the hypotheses with value zero on both sides. The fixed disproof exhibits a qualifying tree at order ten with a strictly larger value than its path.",
+        "preparer": "site-publication-ab6be11b53b5265a54f3d98907ff33d65e8631fb",
+        "reviewer": "site-review-EESAeYEXt9ExAAP38Yphy4fFS9aVAdO4nMmvENJv6LM",
+        "source_sha256": "3f91309cd3dbf8912f5014a46ed5c7bcc32c1aac217f34e36db4aab2763f58f9",
+        "target_digest": "b0069db0ed015c12c75576d86d9334092645af35cc24d0b178a290772b8f5997"
+      },
       "source": {
         "authors": [
           "Elliot Krop",
@@ -36,7 +60,7 @@
         "revision": "ab6be11b53b5265a54f3d98907ff33d65e8631fb",
         "sha256": "3f91309cd3dbf8912f5014a46ed5c7bcc32c1aac217f34e36db4aab2763f58f9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b0069db0ed015c12c75576d86d9334092645af35cc24d0b178a290772b8f5997"
     }
   }
