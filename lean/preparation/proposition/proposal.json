@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "On a finite simple graph $G$, Admirable and Impish take turns choosing one previously unlabelled vertex, with Admirable moving first. Admirable labels each chosen vertex $0$ and Impish labels each chosen vertex $1$.",
+      "id": "alternating-vertex-labels",
+      "lean_fragment": "def KropMittalWigalTreePath.gameValue {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (A B : Finset (Fin n)) : Nat :=\n  if h : KropMittalWigalTreePath.free A B = ∅ then KropMittalWigalTreePath.discrepancy G A\n  else if A.card = B.card then\n    let U := KropMittalWigalTreePath.free A B\n    (U.attach.image (fun v => gameValue G (insert v.1 A) B)).min'\n      (Finset.image_nonempty.mpr (Finset.Nonempty.attach\n        (Finset.nonempty_iff_ne_empty.mpr (by simpa [U] using h))))\n  else\n    let U := KropMittalWigalTreePath.free A B\n    (U.attach.image (fun v => gameValue G A (insert v.1 B))).max'\n      (Finset.image_nonempty.mpr (Finset.Nonempty.attach\n        (Finset.nonempty_iff_ne_empty.mpr (by simpa [U] using h))))\ntermination_by (KropMittalWigalTreePath.free A B).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each edge receives the sum of its endpoint labels modulo $2$.\n\nOnce all vertices have been labelled, let $e_i$ count the edges labelled $i$. Admirable minimizes the terminal discrepancy $|e_1-e_0|$ and Impish maximizes it.",
+      "id": "terminal-discrepancy",
+      "lean_fragment": "def KropMittalWigalTreePath.e1 {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (A : Finset (Fin n)) : Nat :=\n  ((G.edgeFinset).filter (fun e => ∃ u ∈ e, ∃ v ∈ e, u ∈ A ∧ v ∉ A)).card\n\ndef KropMittalWigalTreePath.e0 {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (A : Finset (Fin n)) : Nat :=\n  G.edgeFinset.card - KropMittalWigalTreePath.e1 G A\n\ndef KropMittalWigalTreePath.discrepancy {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (A : Finset (Fin n)) : Nat :=\n  Int.natAbs ((KropMittalWigalTreePath.e1 G A : Int) - KropMittalWigalTreePath.e0 G A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The value under optimal play by both players is the game cordiality number $c_g(G)$.",
+      "id": "optimal-game-value",
+      "lean_fragment": "def KropMittalWigalTreePath.cg {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : Nat :=\n  KropMittalWigalTreePath.gameValue G ∅ ∅",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree $T$ is a finite simple graph on $n$ vertices. The comparison path $P_n$ has the same order.",
+      "id": "finite-tree-and-same-order-path",
+      "lean_fragment": "  ∀ (n : Nat) (T : SimpleGraph (Fin n))\n    [dT : DecidableRel T.Adj]\n    [dP : DecidableRel (SimpleGraph.pathGraph n).Adj],\n    T.IsTree →\n      @KropMittalWigalTreePath.cg n T dT ≤ @KropMittalWigalTreePath.cg n (SimpleGraph.pathGraph n) dP",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_n$ be the path on $n$ vertices. For every tree $T$ on $n$ vertices, is\n$$\nc_g(T)\\le c_g(P_n)?\n$$",
+      "id": "universal-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : Nat) (T : SimpleGraph (Fin n))\n    [dT : DecidableRel T.Adj]\n    [dP : DecidableRel (SimpleGraph.pathGraph n).Adj],\n    T.IsTree →\n      @KropMittalWigalTreePath.cg n T dT ≤ @KropMittalWigalTreePath.cg n (SimpleGraph.pathGraph n) dP",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab6be11b53b5265a54f3d98907ff33d65e8631fb",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the original finite game by backward induction on unlabelled vertices and states the same-order tree–path comparison as a universal proposition.",
+      "credit": "Elliot Krop, Aryan Mittal, and Michael C. Wigal posed Conjecture 3.2 in arXiv:2403.18060v1. The separately cited TrureTuring theorem supplies its disproof.",
+      "motivation": "The authors study the edge-label imbalance that two players can force on a tree. Their conjecture asks whether the path attains the largest game cordiality number at each order.",
+      "statement": "On a finite simple graph $G$, Admirable and Impish take turns choosing one previously unlabelled vertex, with Admirable moving first. Admirable labels each chosen vertex $0$ and Impish labels each chosen vertex $1$. Each edge receives the sum of its endpoint labels modulo $2$.\n\nOnce all vertices have been labelled, let $e_i$ count the edges labelled $i$. Admirable minimizes the terminal discrepancy $|e_1-e_0|$ and Impish maximizes it. The value under optimal play by both players is the game cordiality number $c_g(G)$.\n\nLet $P_n$ be the path on $n$ vertices. For every tree $T$ on $n$ vertices, is\n$$\nc_g(T)\\le c_g(P_n)?\n$$",
+      "title": "Krop–Mittal–Wigal Tree–Path Conjecture for the Game Cordiality Number"
+    },
+    "zh": {
+      "contribution": "Lean 目标对尚未标号的顶点做逆向归纳，定义原博弈的最优值，并将同阶树与路径的比较写成全称命题。",
+      "credit": "Elliot Krop、Aryan Mittal 与 Michael C. Wigal 在 arXiv:2403.18060v1 提出猜想 3.2。另行引用的 TrureTuring 定理给出该猜想的否证。",
+      "motivation": "作者研究两位玩家在树上交替标号所能保证的边标号差值，并猜想同阶树中路径的友好标号博弈数最大。",
+      "statement": "在有限简单图 $G$ 上，Admirable 和 Impish 轮流选择一个尚未标号的顶点，Admirable 先手。Admirable 将自己选到的顶点标为 $0$，Impish 将自己选到的顶点标为 $1$。每条边的标号为两端点标号之和模 $2$ 的余数。\n\n所有顶点标号完毕后，令 $e_i$ 为标号为 $i$ 的边数。Admirable 力求使终局差值 $|e_1-e_0|$ 最小，Impish 力求使它最大。双方均采用最优策略时的博弈值称为友好标号博弈数，记为 $c_g(G)$。\n\n令 $P_n$ 为有 $n$ 个顶点的路径。对任意有 $n$ 个顶点的树 $T$，是否都有\n$$\nc_g(T)\\le c_g(P_n)?\n$$",
+      "title": "Krop–Mittal–Wigal 友好标号博弈数的树–路径猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234708-327D-KropMittalWigalGameCordialityTreePath",
+  "review_scope": {
+    "boundary_cases": "The recurrence returns the terminal score when the free set is empty. The comparison includes the one-vertex tree and requires T.IsTree for any order.",
+    "correspondence": {
+      "conclusion": "The inequality compares c_g of the tree on the left with c_g of the path on the right, in the less-than-or-equal direction.",
+      "correspondence": "Reachable states encode the two labelled classes. The cut counts and the backward recursion match the paper’s end score and optimal play, and both sides start from an empty labelling.",
+      "definitions": "Section 1, page 2, supplies the two roles, the 0 and 1 vertex labels, edge sums modulo two, absolute terminal discrepancy and optimal play.",
+      "hypotheses": "The tree is finite and simple, and the path has the same number of vertices. Lean represents the vertices by Fin n and makes adjacency decidability explicit for both graphs.",
+      "reviewer": "site-review-EESAeYEXt9ExAAP38Yphy4fFS9aVAdO4nMmvENJv6LM",
+      "scope": "The target covers the Admirable-starts cordiality game of Conjecture 3.2. Other path-value, signed balance-game and complexity questions have separate source locations.",
+      "source_statement": "Section 3, page 9, Conjecture 3.2 of arXiv:2403.18060v1 quantifies over trees of order n and compares each with the path of order n."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines its own game. The pinned TrureTuring module is used separately by Solution.lean for the disproof.",
+    "domains": "The source ranges over finite simple trees, and Fin n represents their vertex sets up to bijective relabelling. The two DecidableRel binders supply computational evidence for adjacency.",
+    "nonvacuity": "The one-vertex tree satisfies the hypotheses with value zero on both sides. The fixed disproof exhibits a qualifying tree at order ten with a strictly larger value than its path.",
+    "preparer": "site-publication-ab6be11b53b5265a54f3d98907ff33d65e8631fb",
+    "reviewer": "site-review-EESAeYEXt9ExAAP38Yphy4fFS9aVAdO4nMmvENJv6LM",
+    "source_sha256": "3f91309cd3dbf8912f5014a46ed5c7bcc32c1aac217f34e36db4aab2763f58f9",
+    "target_digest": "b0069db0ed015c12c75576d86d9334092645af35cc24d0b178a290772b8f5997"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elliot Krop",
+      "Aryan Mittal",
+      "Michael C. Wigal"
+    ],
+    "locator": "arXiv:2403.18060v1, Section 3, p. 9, Conjecture 3.2. The game and its value are defined in Section 1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Elliot Krop, Aryan Mittal, and Michael C. Wigal posed Conjecture 3.2. The cited TrureTuring theorem refutes it using a tree on ten vertices with game cordiality number at least 3 and an upper bound of 1 for the game cordiality number of the ten-vertex path.",
+    "revision": "ab6be11b53b5265a54f3d98907ff33d65e8631fb",
+    "sha256": "3f91309cd3dbf8912f5014a46ed5c7bcc32c1aac217f34e36db4aab2763f58f9"
+  },
+  "source_digest": "3f91309cd3dbf8912f5014a46ed5c7bcc32c1aac217f34e36db4aab2763f58f9",
+  "sources": {
+    "README.md": {
+      "sha256": "3f91309cd3dbf8912f5014a46ed5c7bcc32c1aac217f34e36db4aab2763f58f9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- The finite game is defined by backward induction on the unlabelled vertices.\n   A and B hold the vertices labelled 0 and 1, respectively. -/\ndef KropMittalWigalTreePath.free {n : Nat} (A B : Finset (Fin n)) : Finset (Fin n) :=\n  (Finset.univ : Finset (Fin n)) \\ (A ∪ B)\n\ndef KropMittalWigalTreePath.e1 {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (A : Finset (Fin n)) : Nat :=\n  ((G.edgeFinset).filter (fun e => ∃ u ∈ e, ∃ v ∈ e, u ∈ A ∧ v ∉ A)).card\n\ndef KropMittalWigalTreePath.e0 {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (A : Finset (Fin n)) : Nat :=\n  G.edgeFinset.card - KropMittalWigalTreePath.e1 G A\n\ndef KropMittalWigalTreePath.discrepancy {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (A : Finset (Fin n)) : Nat :=\n  Int.natAbs ((KropMittalWigalTreePath.e1 G A : Int) - KropMittalWigalTreePath.e0 G A)\n\nprivate lemma KropMittalWigalTreePath.free_insert_eq_erase {n : Nat} {A B : Finset (Fin n)} {v : Fin n}\n    : KropMittalWigalTreePath.free (insert v A) B = (KropMittalWigalTreePath.free A B).erase v := by\n  simp only [KropMittalWigalTreePath.free, Finset.insert_union, Finset.sdiff_insert]\n\ndef KropMittalWigalTreePath.gameValue {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (A B : Finset (Fin n)) : Nat :=\n  if h : KropMittalWigalTreePath.free A B = ∅ then KropMittalWigalTreePath.discrepancy G A\n  else if A.card = B.card then\n    let U := KropMittalWigalTreePath.free A B\n    (U.attach.image (fun v => gameValue G (insert v.1 A) B)).min'\n      (Finset.image_nonempty.mpr (Finset.Nonempty.attach\n        (Finset.nonempty_iff_ne_empty.mpr (by simpa [U] using h))))\n  else\n    let U := KropMittalWigalTreePath.free A B\n    (U.attach.image (fun v => gameValue G A (insert v.1 B))).max'\n      (Finset.image_nonempty.mpr (Finset.Nonempty.attach\n        (Finset.nonempty_iff_ne_empty.mpr (by simpa [U] using h))))\ntermination_by (KropMittalWigalTreePath.free A B).card\ndecreasing_by\n  next =>\n    have hcard : (KropMittalWigalTreePath.free (insert v.1 A) B).card < (KropMittalWigalTreePath.free A B).card := by\n      rw [KropMittalWigalTreePath.free_insert_eq_erase]\n      exact Finset.card_erase_lt_of_mem v.2\n    exact hcard\n  next =>\n    have hcard : (KropMittalWigalTreePath.free A (insert v.1 B)).card < (KropMittalWigalTreePath.free A B).card := by\n      rw [show KropMittalWigalTreePath.free A (insert v.1 B) = (KropMittalWigalTreePath.free A B).erase v.1 by\n        ext x\n        by_cases hx : x = v.1 <;> simp [KropMittalWigalTreePath.free, hx]]\n      exact Finset.card_erase_lt_of_mem v.2\n    exact hcard\n\ndef KropMittalWigalTreePath.cg {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : Nat :=\n  KropMittalWigalTreePath.gameValue G ∅ ∅\n\n/-- Krop, Mittal, and Wigal, Conjecture 3.2 (arXiv:2403.18060v1, p. 9). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : Nat) (T : SimpleGraph (Fin n))\n    [dT : DecidableRel T.Adj]\n    [dP : DecidableRel (SimpleGraph.pathGraph n).Adj],\n    T.IsTree →\n      @KropMittalWigalTreePath.cg n T dT ≤ @KropMittalWigalTreePath.cg n (SimpleGraph.pathGraph n) dP\n",
+    "state": "preparing",
+    "target_digest": "b0069db0ed015c12c75576d86d9334092645af35cc24d0b178a290772b8f5997"
+  },
+  "target_id": "proposition"
+}
